@@ -46,9 +46,11 @@ git checkout -b feat/SHU-YYYYMMDD-XX-your-feature
 
 ### 3. 開發與提交
 
+開發過程中允許零碎提交（WIP），但最終合併時必須壓縮。
+
 ```bash
 git add .
-git commit -m "feat(api): 實作新功能 [SHU-YYYYMMDD-XX]"
+git commit -m "wip: implementation details"
 ```
 
 ### 4. 推送與建立 PR
@@ -56,6 +58,9 @@ git commit -m "feat(api): 實作新功能 [SHU-YYYYMMDD-XX]"
 ```bash
 git push origin feat/SHU-YYYYMMDD-XX-your-feature
 ```
+
+> **⚠️ 合併策略**：必須使用 **Squash and Merge**。
+> 確保 `One Order = One Feature = One Commit`。
 
 ---
 
@@ -203,5 +208,5 @@ Refs: <相關文件>
 
 ---
 
-> **北伐出征，令出必行。**  
+> **北伐出征，令出必行。**
 > *— 蜀漢多代理作業系統*

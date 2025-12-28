@@ -1,7 +1,7 @@
 # AGENTS.md — Project Runbook（五虎將／操作者用）
 
-> **治理與權責**：請參照 `agents/AGENTS_v5.x.md`（蜀漢 v5）與 `ALLSPARK`。  
-> **行動授權**：僅限 `orders/` 虎符；無虎符，不得動工。  
+> **治理與權責**：請參照 `agents/AGENTS_v5.x.md`（蜀漢 v5）與 `ALLSPARK`。
+> **行動授權**：僅限 `orders/` 虎符；無虎符，不得動工。
 > **說明**：本檔不談治理哲學，只提供最短命令與邊界；一切制度以蜀漢 v5 / ALLSPARK 為準。
 
 ---
@@ -92,10 +92,15 @@
 # 開分支
 git switch -c feat/ORD-20251226-01-feature-name
 
-# 提交
+# 開發過程（允許零碎提交）
 git add -A
-git commit -m "feat(scope): description"
+git commit -m "wip: implementation details..."
 git push
+
+# ⚠️ 合併策略：Squash & Merge (北伐完成)
+# 1. 確保所有變更壓縮為一個 Commit
+# 2. Commit Message 必須包含令號
+# 範例：feat(product): implement core listing (ORD-20251228-02)
 ```
 
 ### 測試命令（Python 專案）

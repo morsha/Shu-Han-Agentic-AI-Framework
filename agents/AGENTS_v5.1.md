@@ -440,7 +440,42 @@ docs/
 
 ---
 
-## 11. 結語
+## 12. 雙軌版控策略 (Dual-Track Git Strategy)
+
+本框架採用 **雙軌版控**，將「治理文件」與「產品代碼」分離：
+
+1.  **Framework Git (外層)**：
+    - 追蹤：`specs/`, `orders/`, `reports/`, `agents/`, `docs/`。
+    - 目的：紀錄需求變更、決策過程與治理架構演進。
+    - 忽略：`code/ecommerce-platform/` (由 .gitignore 排除)。
+
+2.  **Product Git (內層)**：
+    - 位置：`code/ecommerce-platform/`。
+    - 追蹤：所有源代碼、設定檔、測試代碼。
+    - 目的：紀錄軟體開發歷程，作為獨立產品交付。
+
+### 12.1 自動提交規則 (Auto-Commit Rule)
+當且僅當 **Human (劉備) 明確認可** 某項功能或任務完成時（例如：批准奏摺或驗收通過），Agent 必須執行以下動作：
+
+1.  **Commit Product Git**:
+    ```bash
+    cd code/ecommerce-platform
+    git add .
+    git commit -m "feat(scope): description based on approved order"
+    ```
+
+2.  **Commit Framework Git**:
+    ```bash
+    cd ../..
+    git add specs/ orders/ reports/
+    git commit -m "docs(governance): record completion of ORD-xxxx"
+    ```
+
+> **⚠️ 鐵律**：未經 Human 認可，不得擅自 Commit。
+
+---
+
+## 13. 結語
 
 v5.1 在文明的基礎上，建立了更嚴密的**軍律（虎符）與諫言機制（姜維）**。
 
